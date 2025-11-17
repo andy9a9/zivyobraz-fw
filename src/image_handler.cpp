@@ -358,12 +358,6 @@ void readImageData(HttpClient& http)
       {
         yield();
 
-        if (!valid)
-        {
-          printReadError(bytes_read);
-          break;
-        }
-
         if (!http.isConnected())
         {
           printReadError(bytes_read);
@@ -471,25 +465,19 @@ void readImageData(HttpClient& http)
     Serial.print("bytes read ");
     Serial.println(bytes_read);
   }
-  else
+
+  Serial.print("loaded in ");
+  Serial.print(millis() - startTime);
+  Serial.println(" ms");
+
+  http.stop();
+  if (!valid)
   {
     Serial.print("Format not handled, got: 0x");
     Serial.println(header, HEX);
     StateManager::setSleepDuration(StateManager::DEFAULT_SLEEP_SECONDS);
     StateManager::setTimestamp(0);
-    valid = false;
   }
-
-  http.stop();
-
-  if (!valid)
-  {
-    Serial.println("Invalid image format");
-  }
-
-  Serial.print("loaded in ");
-  Serial.print(millis() - startTime);
-  Serial.println(" ms");
 }
 
 } // namespace ImageHandler
