@@ -21,6 +21,7 @@ lib_deps =
     adafruit/Adafruit SHT4x Library@^1.0.3
     adafruit/Adafruit BME280 Library@^2.2.4
     sparkfun/SparkFun SCD4x Arduino Library@^1.1.2
+    kikuchan98/pngle@^1.1.0
 ```
 
 In **platformio.ini**, comment out default build flags under section **common** (they are specified here for automatic compilation checks on GitHub), so you can use your own display type for compilation in next steps:
